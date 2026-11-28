@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TecmiBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="banner">LABORATORIO EDUCATIVO: aplicación vulnerable a propósito. Datos ficticios.</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">Tecmi<span>Bank</span></div>
+      {% if session.user_id %}
+      <nav>
+        <a href="/dashboard">Mis cuentas</a>
+        <a href="/transfer">Transferir</a>
+        <a href="/search">Movimientos</a>
+        <a href="/profile/{{ session.user_id }}">Perfil</a>
+        <a href="/support">Soporte</a>
+        <span class="user">{{ session.username }}</span>
+        <a href="/logout">Salir</a>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

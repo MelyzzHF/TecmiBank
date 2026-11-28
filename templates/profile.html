@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="profile-head">
+    <div class="avatar">{{ (user.full_name.split()[:2]|map('first')|join)|upper }}</div>
+    <div>
+      <h2 style="margin-bottom:4px">{{ user.full_name }}</h2>
+      <div style="color:var(--muted)">@{{ user.username }}
+        <span class="badge in" style="margin-left:8px">{{ user.role }}</span></div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-item"><div class="k">Correo electrónico</div><div class="v">{{ user.email or '—' }}</div></div>
+    <div class="info-item"><div class="k">Teléfono</div><div class="v">{{ user.phone or '—' }}</div></div>
+    <div class="info-item"><div class="k">RFC</div><div class="v">{{ user.rfc or '—' }}</div></div>
+    <div class="info-item"><div class="k">Usuario</div><div class="v">{{ user.username }}</div></div>
+  </div>
+</div>
+{% endblock %}
