@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+  <h3>Crear cuenta</h3>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Usuario</label><input name="username" maxlength="50" required>
+    <label>Contraseña</label><input type="password" name="password" minlength="12" maxlength="256" required>
+    <label>Nombre completo</label><input name="full_name" maxlength="100" required>
+    <label>Correo</label><input name="email" maxlength="100">
+    <label>Teléfono</label><input name="phone" maxlength="20">
+    <label>RFC (ficticio)</label><input name="rfc" maxlength="13">
+    <button>Registrarme</button>
+  </form>
+  <p class="alt">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
+</div>
+{% endblock %}

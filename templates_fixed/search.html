@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-title"><h2>Movimientos</h2></div>
+
+<div class="card stat" style="margin-bottom:20px">
+  <div class="label">Saldo total en tus cuentas</div>
+  <div class="value">{{ "${:,.2f}".format(total) }}</div>
+</div>
+
+<div class="card">
+  <h3>Filtrar movimientos</h3>
+  <form method="get" class="filters">
+    <div><label>Concepto</label><input name="q" value="{{ filtros.q }}" placeholder="Ej. pago"></div>
+    <div><label>Tipo</label>
+      <select name="tipo">
+        <option value="">Todos</option>
+        <option value="ingreso" {{ 'selected' if filtros.tipo=='ingreso' }}>Ingresos</option>
+        <option value="gasto" {{ 'selected' if filtros.tipo=='gasto' }}>Gastos</option>
+      </select></div>
+    <div><label>Desde</label><input type="date" name="desde" value="{{ filtros.desde }}"></div>
+    <div><label>Hasta</label><input type="date" name="hasta" value="{{ filtros.hasta }}"></div>
+    <button>Filtrar</button>
+    <a class="btn secondary" href="{{ url_for('search') }}">Limpiar</a>
+  </form>
+  {% if q %}<p style="margin-bottom:0">Resultados para: {{ q }}</p>{% endif %}
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>Fecha</th><th>Cuenta</th><th>Concepto</th><th class="right">Monto</th></tr>
+    {% for r in results %}
+    <tr>
+      <td>{{ r.created_at }}</td>
+      <td>{{ r.account_number }}</td>
+      <td>{{ r.concept }}</td>
+      <td class="right {{ 'neg' if r.amount < 0 else 'pos' }}">{{ r.amount }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="empty">No hay movimientos</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
