@@ -7,11 +7,12 @@ app.secret_key = "clave-insegura-123"
 
 DB = dict(
     host="127.0.0.1",
-    user="root",                           
-    password="TU CONTRASEÑA",
+    user="tecmibank_app",                           
+    password="TU_CONTRASENA",
     database="tecmibank_lab",
     cursorclass=pymysql.cursors.DictCursor,
     autocommit=True,
+    port=3307
 )
 
 
