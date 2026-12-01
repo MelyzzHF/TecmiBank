@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-title">
+  <h2>Cuenta {{ acc.account_number }}</h2>
+  <a class="btn secondary" href="{{ url_for('dashboard') }}">← Mis cuentas</a>
+</div>
+
+<div class="account-card" style="margin-bottom:20px">
+  <div class="label">Titular: {{ owner.full_name }}</div>
+  <div class="number">{{ acc.account_number }}</div>
+  <div class="label">Saldo disponible</div>
+  <div class="balance">{{ "${:,.2f}".format(acc.balance) }}</div>
+</div>
+
+<div class="grid" style="margin-bottom:20px">
+  <div class="card stat"><div class="label">Ingresos (según filtro)</div>
+    <div class="value pos">{{ "${:,.2f}".format(ingresos) }}</div></div>
+  <div class="card stat"><div class="label">Gastos (según filtro)</div>
+    <div class="value neg">{{ "${:,.2f}".format(gastos) }}</div></div>
+</div>
+
+<div class="card">
+  <h3>Filtrar movimientos</h3>
+  <form method="get" class="filters">
+    <div><label>Concepto</label><input name="q" value="{{ filtros.q }}" placeholder="Ej. pago"></div>
+    <div><label>Tipo</label>
+      <select name="tipo">
+        <option value="">Todos</option>
+        <option value="ingreso" {{ 'selected' if filtros.tipo=='ingreso' }}>Ingresos</option>
+        <option value="gasto" {{ 'selected' if filtros.tipo=='gasto' }}>Gastos</option>
+      </select></div>
+    <div><label>Desde</label><input type="date" name="desde" value="{{ filtros.desde }}"></div>
+    <div><label>Hasta</label><input type="date" name="hasta" value="{{ filtros.hasta }}"></div>
+    <button>Filtrar</button>
+    <a class="btn secondary" href="{{ url_for('account', account_id=acc.id) }}">Limpiar</a>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Movimientos</h3>
+  <table>
+    <tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th class="right">Monto</th></tr>
+    {% for t in txs %}
+    <tr>
+      <td>{{ t.created_at }}</td>
+      <td>{{ t.concept }}</td>
+      <td><span class="badge {{ 'out' if t.amount < 0 else 'in' }}">{{ 'Gasto' if t.amount < 0 else 'Ingreso' }}</span></td>
+      <td class="right {{ 'neg' if t.amount < 0 else 'pos' }}">{{ "${:,.2f}".format(t.amount) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="empty">No hay movimientos con estos filtros</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

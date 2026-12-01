@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Soporte / comentarios</h3>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea name="message" rows="3" maxlength="5000" placeholder="Escribe tu mensaje"></textarea>
+    <button>Publicar</button>
+  </form>
+</div>
+<div class="card">
+  {% for c in comments %}
+  <div class="comment">
+    <div class="meta"><b>{{ c.username }}</b> · {{ c.created_at }}</div>
+    <div>{{ c.message }}</div>
+  </div>
+  {% else %}
+  <p class="empty">Todavía no hay comentarios</p>
+  {% endfor %}
+</div>
+{% endblock %}

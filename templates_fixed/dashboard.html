@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Mis cuentas</h2>
+<div class="grid">
+  {% for a in accounts %}
+  <div class="account-card">
+    <div class="label">Cuenta de ahorro</div>
+    <div class="number">{{ a.account_number }}</div>
+    <div class="label">Saldo disponible</div>
+    <div class="balance">{{ "${:,.2f}".format(a.balance) }}</div>
+    <a href="{{ url_for('account', account_id=a.id) }}">Ver movimientos</a>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 style="margin-top:28px">Resumen financiero</h2>
+<div class="grid">
+  <div class="card stat"><div class="label">Ingresos</div>
+    <div class="value pos">{{ "${:,.2f}".format(totals.ingresos) }}</div></div>
+  <div class="card stat"><div class="label">Gastos</div>
+    <div class="value neg">{{ "${:,.2f}".format(totals.gastos) }}</div></div>
+</div>
+
+<div class="grid">
+  <div class="card"><h3>Ingresos vs gastos</h3>
+    <div class="chart-box"><canvas id="chartTotals"></canvas></div></div>
+  <div class="card"><h3>Movimiento por mes</h3>
+    <div class="chart-box"><canvas id="chartMonthly"></canvas></div></div>
+</div>
+
+<div id="chart-data" data-chart='{{ chart|tojson }}'></div>
+<script src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='charts.js') }}"></script>
+{% endblock %}

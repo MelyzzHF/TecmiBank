@@ -7,9 +7,6 @@
 body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
 a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
 
-.banner{background:var(--warn);border-bottom:1px solid #e0c36a;text-align:center;
-  padding:6px 10px;font-size:12px;color:#7a5c00}
-
 /* Encabezado */
 .topbar{background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff}
 .topbar-inner{max-width:1000px;margin:auto;padding:14px 20px;display:flex;

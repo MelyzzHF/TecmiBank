@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TecmiBank - versión corregida</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="banner">VERSIÓN CORREGIDA: utiliza datos ficticios del entorno local.</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">Tecmi<span>Bank</span></div>
+      {% if session.user_id %}
+      <nav>
+        <a href="{{ url_for('dashboard') }}">Mis cuentas</a>
+        <a href="{{ url_for('transfer') }}">Transferir</a>
+        <a href="{{ url_for('search') }}">Movimientos</a>
+        <a href="{{ url_for('profile', user_id=session.user_id) }}">Perfil</a>
+        <a href="{{ url_for('support') }}">Soporte</a>
+        <span class="user">{{ session.username }}</span>
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="link-button">Salir</button>
+        </form>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -11,3 +11,7 @@ __pycache__/
 *.pem
 *.tar.gz
 *.log
+parte_b/backups_segregados/
+parte_b/restauracion_prueba/
+parte_b/expedientes_cartera/
+parte_b/backup_audit.log

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+  <h3>Iniciar sesión</h3>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Usuario</label>
+    <input name="username" autocomplete="username" autofocus required>
+    <label>Contraseña</label>
+    <input type="password" name="password" autocomplete="current-password" required>
+    <button>Entrar</button>
+  </form>
+  <p class="alt">¿No tienes cuenta? <a href="{{ url_for('register') }}">Regístrate</a></p>
+</div>
+{% endblock %}
